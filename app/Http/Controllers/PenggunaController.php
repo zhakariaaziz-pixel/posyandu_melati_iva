@@ -71,9 +71,11 @@ class PenggunaController extends Controller
 
         $lama = ['nama_lengkap' => $pengguna->nama_lengkap, 'peran' => $pengguna->peran];
         $pengguna->nama_lengkap = $data['nama_lengkap'];
-        $pengguna->peran = $data['peran'];
+        $pengguna->peran = ($pengguna->id_pengguna === Auth::id()) ? $pengguna->peran : $data['peran'];
+        $passwordDireset = false;
         if (! empty($data['password_baru'])) {
             $pengguna->password_hash = Hash::make($data['password_baru']);
+            $passwordDireset = true;
         }
         $pengguna->save();
 
@@ -85,9 +87,17 @@ class PenggunaController extends Controller
             ]);
         }
 
-        AuditLogger::log('pengguna', $pengguna->id_pengguna, 'UPDATE', $lama, ['nama_lengkap' => $pengguna->nama_lengkap, 'peran' => $pengguna->peran]);
+        AuditLogger::log('pengguna', $pengguna->id_pengguna, 'UPDATE', $lama, [
+            'nama_lengkap' => $pengguna->nama_lengkap,
+            'peran' => $pengguna->peran,
+            'password_direset' => $passwordDireset,
+        ]);
 
-        return back()->with('sukses', "Akun {$pengguna->username} berhasil diperbarui.");
+        $pesan = $passwordDireset
+            ? "Akun {$pengguna->username} diperbarui dan password berhasil direset."
+            : "Akun {$pengguna->username} berhasil diperbarui.";
+
+        return back()->with('sukses', $pesan);
     }
 
     public function toggleAktif(Pengguna $pengguna)

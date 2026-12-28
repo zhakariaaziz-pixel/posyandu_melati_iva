@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk — Posyandu Melati IVA</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('icons/melati-icon.svg') }}">
+    <title>Masuk — PELITA (Posyandu Melati IV A)</title>
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
+    <link rel="icon" type="image/png" href="{{ asset('icons/pelita-192.png') }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body class="min-h-screen bg-[#F4F7F6] flex items-center justify-center p-4">
@@ -12,10 +13,10 @@
         <div class="md:col-span-2 bg-melati-900 text-white p-8 flex flex-col justify-between">
             <div>
                 <div class="flex items-center gap-3 mb-6">
-                    <img src="{{ asset('icons/melati-icon.svg') }}" alt="Logo" class="w-10 h-10 rounded-xl">
+                    <img src="{{ asset('icons/pelita-logo.jpg') }}" alt="Logo PELITA" class="w-12 h-12 rounded-full bg-white p-0.5 object-contain shrink-0">
                     <div>
-                        <div class="font-bold text-base tracking-tight">Posyandu Melati IVA</div>
-                        <div class="text-xs text-melati-200">Sistem Informasi Pelayanan</div>
+                        <div class="font-bold text-lg tracking-wide leading-tight">PELITA</div>
+                        <div class="text-xs text-melati-200 leading-snug">Pelayanan Terpadu Posyandu Melati IV A</div>
                     </div>
                 </div>
                 <p class="text-sm text-slate-200 leading-relaxed mb-6">
@@ -60,11 +61,13 @@
                 <button type="submit" class="btn-primary w-full py-2.5">Masuk</button>
             </form>
 
-            <div class="mt-6 rounded-xl bg-amberwarm-50 border border-amberwarm-100 p-3.5 text-[11px] text-slate-700">
-                <div class="font-semibold text-amberwarm-600 mb-1">Akun Demo / Pengujian (bukan data produksi):</div>
-                <div>Admin: <code class="font-mono bg-white px-1 rounded">admin</code> / <code class="font-mono bg-white px-1 rounded">admin12345</code></div>
-                <div>Kader: <code class="font-mono bg-white px-1 rounded">kader1</code> / <code class="font-mono bg-white px-1 rounded">kader12345</code></div>
-            </div>
+            @if (app()->isLocal())
+                <div class="mt-6 rounded-xl bg-amberwarm-50 border border-amberwarm-100 p-3.5 text-[11px] text-slate-700">
+                    <div class="font-semibold text-amberwarm-600 mb-1">Akun Demo / Pengujian (hanya tampil di mode lokal):</div>
+                    <div>Admin: <code class="font-mono bg-white px-1 rounded">admin</code> / <code class="font-mono bg-white px-1 rounded">admin12345</code></div>
+                    <div>Kader: <code class="font-mono bg-white px-1 rounded">kader1</code> / <code class="font-mono bg-white px-1 rounded">kader12345</code></div>
+                </div>
+            @endif
         </div>
     </div>
 </body>

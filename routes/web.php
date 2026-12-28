@@ -11,9 +11,9 @@ use App\Http\Controllers\PesertaController;
 use App\Http\Controllers\SyncController;
 use Illuminate\Support\Facades\Route;
 
-// Autentikasi
+// Autentikasi (rate limit 5 percobaan per menit untuk mencegah brute force)
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.submit');
 
 // Semua rute aplikasi membutuhkan login (Admin & Kader punya akses sama ke data operasional)
 Route::middleware(['auth', 'role:admin,kader'])->group(function () {
@@ -25,7 +25,9 @@ Route::middleware(['auth', 'role:admin,kader'])->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Manajemen Peserta
+    // Manajemen Peserta & Arsip Nonaktif
+    Route::get('/peserta-arsip', [PesertaController::class, 'arsip'])->name('peserta.arsip');
+    Route::patch('/peserta-arsip/{id}/restore', [PesertaController::class, 'restore'])->name('peserta.restore');
     Route::resource('peserta', PesertaController::class)->parameters(['peserta' => 'peserta']);
     Route::post('/peserta/{peserta}/kehamilan', [PesertaController::class, 'storeKehamilan'])->name('peserta.kehamilan.store');
 

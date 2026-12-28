@@ -60,16 +60,31 @@ class LaporanController extends Controller
             $out = fopen('php://output', 'w');
             // UTF-8 BOM agar Excel membaca karakter bahasa Indonesia dengan benar
             fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, [$judul . " (Periode: {$periode})"], ';');
+            fputcsv($out, [$this->sanitizeCsvCell($judul . " (Periode: {$periode})")], ';');
             fputcsv($out, [], ';');
-            fputcsv($out, $headers, ';');
+            fputcsv($out, array_map([$this, 'sanitizeCsvCell'], $headers), ';');
             foreach ($rows as $row) {
-                fputcsv($out, $row, ';');
+                fputcsv($out, array_map([$this, 'sanitizeCsvCell'], $row), ';');
             }
             fclose($out);
         }, $filename, [
             'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
+    }
+
+    /**
+     * Cegah CSV/Excel Formula Injection: netralkan teks yang diawali =, +, -, @, tab, atau CR.
+     */
+    private function sanitizeCsvCell(mixed $value): string
+    {
+        if ($value === null) {
+            return '';
+        }
+        $str = (string) $value;
+        if ($str !== '' && $str !== '-' && ! is_numeric($str) && preg_match('/^[=+\-@\t\r]/', $str) === 1) {
+            return "'" . $str;
+        }
+        return $str;
     }
 
     private function buildReportData(string $jenis, string $periode, ?string $kategori): array
@@ -84,7 +99,7 @@ class LaporanController extends Controller
                     ->when($kategori, fn ($q) => $q->where('id_kategori_saat_ini', $kategori))
                     ->orderBy('id_kategori_saat_ini')->orderBy('nama_lengkap')->get();
                 return [
-                    'Laporan Data Peserta Posyandu Melati IVA',
+                    'Laporan Data Peserta PELITA (Posyandu Melati IV A)',
                     ['ID Peserta', 'Nama Lengkap', 'NIK (Masked)', 'L/P', 'Tanggal Lahir', 'Kategori', 'RT/RW', 'Status'],
                     $data->map(fn ($p) => [
                         $p->nomor_identitas_peserta, $p->nama_lengkap, $p->nik_masked,
@@ -172,7 +187,7 @@ class LaporanController extends Controller
                     ->when($kategori, fn ($q) => $q->where('id_kategori_saat_kunjungan', $kategori))
                     ->orderBy('tanggal_kunjungan')->get();
                 return [
-                    'Laporan Kunjungan Bulanan Posyandu Melati IVA',
+                    'Laporan Kunjungan Bulanan PELITA (Posyandu Melati IV A)',
                     ['Tanggal', 'ID Peserta', 'Nama Peserta', 'Kategori', 'Tempat', 'Kader Pencatat', 'Jumlah Rujukan'],
                     $data->map(fn ($k) => [
                         $k->tanggal_kunjungan->format('d/m/Y'),

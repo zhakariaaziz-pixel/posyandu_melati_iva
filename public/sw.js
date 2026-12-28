@@ -1,9 +1,11 @@
-const CACHE_NAME = 'melati-iva-v1';
+const CACHE_NAME = 'pelita-v2';
 const STATIC_ASSETS = [
   '/css/app.css',
   '/js/chart.umd.min.js',
   '/js/offline-db.js',
-  '/icons/melati-icon.svg',
+  '/icons/pelita-logo.jpg',
+  '/icons/pelita-192.png',
+  '/icons/pelita-512.png',
   '/manifest.json',
   '/offline-input'
 ];
@@ -32,7 +34,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first untuk aset statis lokal (CSS, JS, SVG)
+  // Cache-first untuk aset statis lokal (CSS, JS, gambar ikon)
   if (req.url.includes('/css/') || req.url.includes('/js/') || req.url.includes('/icons/') || req.url.endsWith('manifest.json')) {
     event.respondWith(
       caches.match(req).then((cached) => cached || fetch(req).then((res) => {

@@ -40,8 +40,48 @@ class PesertaController extends Controller
 
         $peserta = $query->orderByDesc('id_peserta')->paginate(12)->withQueryString();
         $kategoriList = KategoriPeserta::orderBy('id_kategori')->get();
+        $jumlahArsip = Peserta::onlyTrashed()->count();
 
-        return view('peserta.index', compact('peserta', 'kategoriList'));
+        return view('peserta.index', compact('peserta', 'kategoriList', 'jumlahArsip'));
+    }
+
+    public function arsip(Request $request)
+    {
+        $query = Peserta::onlyTrashed()->with(['kategori'])->withCount('kunjungan');
+
+        if ($request->filled('q')) {
+            $q = trim($request->q);
+            $query->where(function ($sub) use ($q) {
+                $sub->where('nama_lengkap', 'like', "%{$q}%")
+                    ->orWhere('nomor_identitas_peserta', 'like', "%{$q}%")
+                    ->orWhere('nik', 'like', "%{$q}%");
+            });
+        }
+
+        $arsip = $query->orderByDesc('deleted_at')->paginate(12)->withQueryString();
+
+        return view('peserta.arsip', compact('arsip'));
+    }
+
+    public function restore(int $id)
+    {
+        $peserta = Peserta::onlyTrashed()->findOrFail($id);
+        $lama = ['status_peserta' => $peserta->status_peserta, 'deleted_at' => $peserta->deleted_at?->toDateTimeString()];
+
+        $peserta->restore();
+        $peserta->update([
+            'status_peserta' => 'aktif',
+            'updated_by' => Auth::id(),
+        ]);
+
+        AuditLogger::log('peserta', $peserta->id_peserta, 'UPDATE', $lama, [
+            'status_peserta' => 'aktif',
+            'deleted_at' => null,
+            'aksi_khusus' => 'restore_arsip',
+        ]);
+
+        return redirect()->route('peserta.arsip')
+            ->with('sukses', "Peserta {$peserta->nama_lengkap} berhasil dipulihkan dan aktif kembali.");
     }
 
     public function create()

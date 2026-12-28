@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#0F5C56">
-    <title>@yield('title', 'Dashboard') — Posyandu Melati IVA</title>
+    <title>@yield('title', 'Dashboard') — PELITA (Posyandu Melati IV A)</title>
     <link rel="manifest" href="{{ asset('manifest.json') }}">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('icons/melati-icon.svg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('icons/pelita-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('icons/pelita-192.png') }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body class="min-h-screen flex bg-[#F4F7F6] text-slate-800">
@@ -17,10 +18,10 @@
     {{-- Sidebar --}}
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-melati-900 text-slate-100 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
         <div class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
-            <img src="{{ asset('icons/melati-icon.svg') }}" alt="Logo Melati IVA" class="w-9 h-9 rounded-lg shrink-0">
+            <img src="{{ asset('icons/pelita-logo.jpg') }}" alt="Logo PELITA" class="w-10 h-10 rounded-full bg-white p-0.5 object-contain shrink-0">
             <div class="min-w-0">
-                <div class="font-bold text-sm leading-tight tracking-tight text-white">POSYANDU</div>
-                <div class="text-xs text-melati-200 font-medium truncate">Melati IVA</div>
+                <div class="font-bold text-sm leading-tight tracking-wide text-white">PELITA</div>
+                <div class="text-[11px] text-melati-200 font-medium leading-tight truncate">Posyandu Melati IV A</div>
             </div>
         </div>
 
@@ -94,7 +95,7 @@
                 </button>
                 <div class="min-w-0">
                     <h1 class="text-base lg:text-lg font-bold text-slate-900 truncate">@yield('header', 'Dashboard')</h1>
-                    <p class="text-xs text-slate-500 hidden sm:block">@yield('subheader', 'Sistem Informasi Pelayanan Posyandu Melati IVA')</p>
+                    <p class="text-xs text-slate-500 hidden sm:block">@yield('subheader', 'PELITA — Pelayanan Terpadu Posyandu Melati IV A')</p>
                 </div>
             </div>
 
@@ -130,7 +131,7 @@
         </main>
 
         <footer class="px-4 lg:px-7 py-4 border-t border-slate-200 bg-white text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <span>Posyandu Melati IVA — Layanan: Bayi, Balita, Ibu Hamil &amp; Lansia</span>
+            <span>PELITA (Pelayanan Terpadu Posyandu Melati IV A) — Bayi, Balita, Ibu Hamil &amp; Lansia</span>
             <span>Hasil skrining bersifat pemantauan awal, bukan diagnosis medis otomatis.</span>
         </footer>
     </div>

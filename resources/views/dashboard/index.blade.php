@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Dashboard')
-@section('header', 'Dashboard Posyandu Melati IVA')
-@section('subheader', 'Ringkasan data peserta, kunjungan, pelayanan, dan perkembangan')
+@section('header', 'Dashboard PELITA')
+@section('subheader', 'Pelayanan Terpadu Posyandu Melati IV A — Ringkasan data & perkembangan')
 
 @section('content')
 {{-- Aksi Cepat --}}

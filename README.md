@@ -1,6 +1,6 @@
-# Posyandu Melati IVA — Sistem Informasi Pelayanan Kesehatan Berbasis Web
+# PELITA — Pelayanan Terpadu Posyandu Melati IV A
 
-Aplikasi web **Posyandu Melati IVA** dibangun menggunakan **Laravel 12**, **PHP 8.2**, **MySQL / MariaDB (XAMPP)**, **Tailwind CSS (lokal/offline)**, **Chart.js (lokal/offline)**, **DomPDF**, dan dukungan **mode offline sementara berbasis PWA (Service Worker + IndexedDB)**.
+Aplikasi web **PELITA (Pelayanan Terpadu Posyandu Melati IV A)** dibangun menggunakan **Laravel 12**, **PHP 8.2**, **MySQL / MariaDB (XAMPP)**, **Tailwind CSS (lokal/offline)**, **Chart.js (lokal/offline)**, **DomPDF**, dan dukungan **mode offline sementara berbasis PWA (Service Worker + IndexedDB)**.
 
 ---
 

@@ -35,9 +35,12 @@
     </form>
 </div>
 
-<div class="flex items-center justify-between mb-4">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
     <div class="text-xs text-slate-600">Menampilkan <strong>{{ $peserta->total() }}</strong> peserta</div>
-    <a href="{{ route('peserta.create') }}" class="btn-primary">+ Tambah Peserta</a>
+    <div class="flex flex-wrap gap-2">
+        <a href="{{ route('peserta.arsip') }}" class="btn-secondary">Arsip Nonaktif ({{ $jumlahArsip ?? 0 }})</a>
+        <a href="{{ route('peserta.create') }}" class="btn-primary">+ Tambah Peserta</a>
+    </div>
 </div>
 
 <div class="card overflow-hidden">

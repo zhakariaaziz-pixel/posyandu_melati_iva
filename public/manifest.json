@@ -1,16 +1,23 @@
 {
-  "name": "Posyandu Melati IVA",
-  "short_name": "Melati IVA",
-  "description": "Sistem Informasi Pelayanan Kesehatan Posyandu Melati IVA",
+  "name": "PELITA - Pelayanan Terpadu Posyandu Melati IV A",
+  "short_name": "PELITA",
+  "description": "Pelayanan Terpadu Posyandu Melati IV A — Sistem Informasi Kesehatan Masyarakat",
   "start_url": "/dashboard",
   "display": "standalone",
   "background_color": "#F4F7F6",
   "theme_color": "#0F5C56",
   "icons": [
     {
-      "src": "/icons/melati-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "/icons/pelita-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/pelita-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

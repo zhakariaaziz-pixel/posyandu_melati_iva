@@ -16,7 +16,7 @@
 </head>
 <body>
     <div class="header">
-        <h1>POSYANDU MELATI IVA — {{ $judul }}</h1>
+        <h1>PELITA (Posyandu Melati IV A) — {{ $judul }}</h1>
         <p>Periode: {{ $periode }} | Dicetak oleh: {{ $dicetakOleh }} | Waktu cetak: {{ $waktuCetak }}</p>
     </div>
 
